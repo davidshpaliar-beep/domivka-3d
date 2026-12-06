@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Домівка 3D — оренда будинків з 3D-оглядом</title>
+  <title>KHATA.STAY — оренда приватних будинків з 3D-оглядом</title>
   <meta name="description" content="Огляньте будинок у 3D, зазирніть у кожну кімнату та забронюйте весь дім або окрему кімнату.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <div class="top-left">
-      <a class="logo" href="#/">Домівка<b>3D</b></a>
-      <span class="sub">Огляньте будинок до бронювання</span>
+      <a class="logo" href="#/">KHATA<b>.STAY</b></a>
+      <span class="sub">Пряме бронювання без комісії</span>
     </div>
     <div class="top-actions">
       <button class="btn sec sm" id="btnBookings" type="button" aria-label="Мої бронювання">
@@ -26,43 +26,59 @@
     </div>
   </header>
 
-  <main id="cat" class="wrap">
-    <div class="hero">
-      <div>
-        <h1>Знайдіть дім, у який можна зайти ще до поїздки</h1>
-        <p class="lead">Обертайте будинок у 3D, перемикайте режими огляду, зазирайте в кожну кімнату та бронюйте весь дім або окрему кімнату.</p>
+  <main id="cat">
+    <section class="hero">
+      <div class="wrap">
+        <span class="kick">KHATA.STAY · пряме бронювання без комісії посередників</span>
+        <h1>Оренда приватних будинків і котеджів подобово — бронювання онлайн за 2 хвилини</h1>
+        <p class="lead">Перевірені будинки з басейном, чаном, лазнею та закритою територією. Актуальний календар дат, чесні ціни й миттєве підтвердження.</p>
+        <div class="cta">
+          <a class="btn lt" href="#list">Підібрати будинок</a>
+          <button class="btn sec ghl" type="button" id="chk">Перевірити вільні дати</button>
+        </div>
       </div>
-      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <div class="wrap" style="padding-top:0">
+      <form class="search" id="sf" aria-label="Пошук">
+        <label>Пошук<input type="search" id="fq" placeholder="Назва або тип…"></label>
+        <label>Локація<select id="fl"></select></label>
+        <label>Заїзд<input type="date" id="fa"></label>
+        <label>Виїзд<input type="date" id="fb"></label>
+        <label>Гостей<input type="number" id="fg" min="1" max="12" value="2"></label>
+        <label>Оренда
+          <select id="ft">
+            <option value="house">Весь дім</option>
+            <option value="rooms">Окрема кімната</option>
+          </select>
+        </label>
+        <label>Сортування
+          <select id="fs">
+            <option value="default">Рекомендовані</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+            <option value="rating">За рейтингом</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="ams-row">
+        <div class="ams" id="ams" role="group" aria-label="Зручності"></div>
+        <div class="ams-extra">
+          <button type="button" class="chip" id="fFav" aria-pressed="false">♡ Обране</button>
+          <button type="button" class="chip" id="fReset">Скинути фільтри</button>
+        </div>
+      </div>
+
+      <div class="grid" id="list"></div>
     </div>
 
-    <form class="search" id="sf" aria-label="Пошук і фільтри">
-      <label>Пошук<input type="search" id="fq" placeholder="Назва або місто…"></label>
-      <label>Локація<select id="fl"></select></label>
-      <label>Заїзд<input type="date" id="fa"></label>
-      <label>Виїзд<input type="date" id="fb"></label>
-      <label>Гостей<input type="number" id="fg" min="1" max="12" value="2"></label>
-      <label>Оренда
-        <select id="ft">
-          <option value="house">Весь дім</option>
-          <option value="rooms">Окрема кімната</option>
-        </select>
-      </label>
-      <label>Сортування
-        <select id="fs">
-          <option value="default">Рекомендовані</option>
-          <option value="price-asc">Спочатку дешевші</option>
-          <option value="price-desc">Спочатку дорожчі</option>
-          <option value="rating">За рейтингом</option>
-        </select>
-      </label>
-      <div class="search-actions">
-        <button class="btn sec sm" id="fFav" type="button" aria-pressed="false">♡ Обране</button>
-        <button class="btn sec sm" id="fReset" type="button">Скинути</button>
-      </div>
-    </form>
-
-    <div class="grid" id="list"></div>
+    <div id="extra"></div>
   </main>
+
+  <footer>
+    <div class="wrap" style="padding-block:0">© KHATA.STAY · Підтримка 24/7 у Telegram: <a id="tgl" href="#">@RavoryPrince</a></div>
+  </footer>
 
   <main id="prop" hidden>
     <div class="split">
@@ -70,7 +86,6 @@
         <div id="gl"></div>
         <div id="hs"></div>
         <div class="load" id="load">Завантажуємо 3D-модель…</div>
-
         <div class="tools">
           <button class="tg" id="tBack" type="button">← Каталог</button>
           <button class="tg" id="tDoll" aria-pressed="false" type="button" title="Клавіша D">🏠 Розріз</button>
@@ -80,7 +95,6 @@
           <button class="tg" id="tReset" type="button" title="Клавіша 0">↺ Скинути</button>
           <button class="tg" id="tFull" aria-pressed="false" type="button">⛶ Екран</button>
         </div>
-
         <div class="legend" aria-hidden="true">
           <span><i style="background:var(--free)"></i>Вільно</span>
           <span><i style="background:var(--busy)"></i>Зайнято</span>
@@ -111,7 +125,7 @@
         </div>
 
         <div>
-          <h4>Кімнати будинку</h4>
+          <h4>Кімнати та зони</h4>
           <div class="room-list" id="roomList"></div>
         </div>
 
@@ -123,34 +137,21 @@
             <label>Заїзд<input type="date" id="ca"></label>
             <label>Виїзд<input type="date" id="cb"></label>
           </div>
+          <div class="strip" id="strip" style="margin-top:.6rem" aria-label="Календар на 14 діб"></div>
         </div>
 
         <div>
-          <h4>Додаткові опції</h4>
-          <div class="extras" id="extras">
-            <label class="chk"><input type="checkbox" value="poolHeat" data-price="600" data-per="night"><span>Підігрів басейну</span><b>+600 ₴/ніч</b></label>
-            <label class="chk"><input type="checkbox" value="pets" data-price="400" data-per="stay"><span>З тваринами</span><b>+400 ₴</b></label>
-            <label class="chk"><input type="checkbox" value="transfer" data-price="900" data-per="stay"><span>Трансфер</span><b>+900 ₴</b></label>
-          </div>
+          <h4>Додатково</h4>
+          <div id="adds"></div>
         </div>
 
-        <div class="promo-row">
-          <input type="text" id="promoIn" placeholder="Промокод (напр. DOMIVKA10)" aria-label="Промокод">
-          <button class="btn sec sm" id="promoBtn" type="button">Застосувати</button>
-        </div>
-
-        <div class="calc" aria-live="polite">
-          <div class="row"><span id="cl">—</span><span id="cs">—</span></div>
-          <div class="row" id="ceRow" hidden><span>Додаткові опції</span><span id="ce">—</span></div>
-          <div class="row" id="cdRow" hidden><span>Знижка за промокодом</span><span id="cd">—</span></div>
-          <div class="row"><span>Сервісний збір (8%)</span><span id="cf">—</span></div>
-          <div class="row t"><span>Разом</span><span id="ct">—</span></div>
-        </div>
-
+        <div class="calc" id="calc" aria-live="polite"></div>
         <div class="err" id="er" role="alert"></div>
         <button class="btn" id="bk" type="button">Забронювати</button>
+        <div class="meta" style="font-size:.8rem">Заїзд 15:00–21:00 (можливий безконтактний), виїзд до 12:00. Безкоштовне скасування за 5 діб.</div>
       </aside>
     </div>
+    <section class="wrap" id="det"></section>
   </main>
 
   <dialog id="dlg">
@@ -159,7 +160,6 @@
       <div id="ds" class="meta"></div>
       <label>Ім’я<input id="dn" required autocomplete="name" placeholder="Олександр Коваленко"></label>
       <label>Телефон<input id="dp" type="tel" required autocomplete="tel" placeholder="+380…"></label>
-      <label>Коментар<input id="dc" placeholder="Побажання щодо заїзду (необов’язково)"></label>
       <div class="acts">
         <button class="btn sec" type="button" id="dx">Скасувати</button>
         <button class="btn" type="submit">Підтвердити</button>
